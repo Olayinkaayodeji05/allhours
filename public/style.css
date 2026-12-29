@@ -1,0 +1,152 @@
+/* Login and legal pages */
+:root {
+  --ink: #10242c;
+  --ink-soft: #47606a;
+  --paper: #e6ecea;
+  --line: #6f868d;
+  --night: #12303b;
+  --accent: #f2a71b; /* script.js changes this with the time of day */
+  --error: #a32a12;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 Figtree, system-ui, sans-serif;
+}
+
+/* Artwork */
+.art {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--night);
+  display: grid;
+  place-items: center;
+}
+.art svg { width: min(88%, 88vh); }
+.bar { stroke: #40697a; stroke-width: 7; stroke-linecap: round; }
+.bar.past { stroke: #8db3bf; }
+.bar.now { stroke: var(--accent); }
+.core { fill: var(--accent); }
+.dial-time {
+  fill: var(--ink);
+  font: 700 30px "Bricolage Grotesque", system-ui, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* Panel */
+.panel { width: 100%; max-width: 29rem; margin: auto; padding: 2.5rem 1.5rem; }
+.logo, h1 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; }
+.logo { font-size: 1.35rem; margin-bottom: 2.5rem; }
+h1 {
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  margin-bottom: 1rem;
+}
+.lead { color: var(--ink-soft); font-size: 1.1rem; margin-bottom: 2rem; }
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: .8rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn + .btn { margin-top: .8rem; }
+.btn:hover { border-color: var(--ink); background: #f7faf9; }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn.primary:hover { background: #24505e; }
+.btn:disabled { opacity: .6; cursor: progress; }
+
+label { display: block; font-weight: 600; margin-bottom: .35rem; }
+input:not([type=checkbox]) {
+  width: 100%;
+  padding: .75rem .9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+input[aria-invalid="true"] { border-color: var(--error); }
+.pass { position: relative; }
+.pass input { padding-right: 4.5rem; }
+.reveal {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 4.2rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.error { color: var(--error); font-size: .9rem; min-height: 1.35rem; margin-bottom: .4rem; }
+.status { color: var(--error); font-weight: 600; margin-top: 1rem; }
+.status:empty { display: none; }
+.switch { margin-top: 1.25rem; color: var(--ink-soft); }
+.switch + .switch { margin-top: .4rem; }
+.switch a { color: var(--ink); font-weight: 600; }
+:focus-visible { outline: 3px solid #0b6e8a; outline-offset: 2px; }
+
+.agree { display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: start; font-weight: 400; }
+.agree input { width: 1.25rem; height: 1.25rem; margin-top: .15rem; accent-color: var(--ink); }
+.panel a { color: var(--ink); }
+.panel a.btn.primary { color: #fff; }
+
+/* A real screenshot of the app */
+.demo { margin-top: 2rem; }
+.demo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 5px; }
+.demo figcaption { margin-top: .5rem; color: var(--ink-soft); font-size: .9rem; }
+
+.legal { margin-top: 2rem; color: var(--ink-soft); font-size: .9rem; }
+.legal nav { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin-top: .4rem; }
+.legal a { display: inline-block; padding: .25rem 0; }
+
+/* Legal pages */
+.doc { display: block; }
+.doc main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.doc h1 { margin-bottom: .5rem; }
+.doc h2 { font: 700 1.35rem/1.2 "Bricolage Grotesque", system-ui, sans-serif; margin: 2.25rem 0 .6rem; }
+.doc p, .doc ul { margin-bottom: .9rem; }
+.doc ul { padding-left: 1.25rem; }
+.doc li { margin-bottom: .35rem; }
+.doc a { color: var(--ink); }
+.doc mark { background: #f6d79a; color: var(--ink); padding: 0 .2em; }
+.doc .scroll { overflow-x: auto; margin-bottom: .9rem; }
+.doc table { border-collapse: collapse; width: 100%; min-width: 34rem; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--line); }
+.doc .home { display: inline-block; font: 700 1.35rem "Bricolage Grotesque", system-ui, sans-serif; text-decoration: none; margin-bottom: 2.5rem; }
+
+/* Tablet and phone: the dial becomes a rising arc above the panel */
+@media (max-width: 800px) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .art { position: relative; height: clamp(150px, 27vh, 260px); }
+  .art svg { position: absolute; top: 1rem; left: 50%; width: min(115vw, 520px); transform: translateX(-50%); }
+  .dial-time { display: none; }
+  .panel { margin: 0 auto; padding-top: 1.75rem; }
+  .logo { margin-bottom: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar { animation: grow .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+  @keyframes grow { from { stroke-dasharray: 0 200; } to { stroke-dasharray: 200 0; } }
+}

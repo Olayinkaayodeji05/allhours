@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Allhours: music for the hour you're in.">
+  <title>Allhours</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2312303b'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f2a71b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Decorative 24-hour dial, drawn by script.js -->
+  <div class="art" aria-hidden="true">
+    <svg id="dial" viewBox="-200 -200 400 400"></svg>
+  </div>
+
+  <main class="panel">
+    <p class="logo">Allhours</p>
+
+    <section class="view" id="welcome">
+      <h1>Music for the <span id="day-part">hour</span> you're in.</h1>
+      <p class="lead">Mixes that change with the clock, from first coffee to last train.</p>
+      <a class="btn primary" href="#signup">Create a free account</a>
+      <a class="btn" href="#login">Log in</a>
+      <figure class="demo">
+        <img src="/screenshot.webp" width="1280" height="800" alt="The Allhours home page: a banner for the Long Lunch mix, a strip of six mixes from midnight to midnight, and a player bar at the bottom.">
+        <figcaption>The home page in the early afternoon. Artists and songs are fictional, and your browser generates the music.</figcaption>
+      </figure>
+    </section>
+
+    <section class="view" id="signup" hidden>
+      <h1>Create your account</h1>
+      <form method="post" data-endpoint="/api/signup" novalidate>
+        <label for="su-name">Name</label>
+        <input id="su-name" name="name" autocomplete="name" maxlength="50" required aria-describedby="su-name-e">
+        <p class="error" id="su-name-e"></p>
+        <label for="su-email">Email</label>
+        <input id="su-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="su-email-e">
+        <p class="error" id="su-email-e"></p>
+        <label for="su-pass">Password (10 characters or more)</label>
+        <div class="pass">
+          <input id="su-pass" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required aria-describedby="su-pass-e">
+          <button type="button" class="reveal" aria-label="Show password">Show</button>
+        </div>
+        <p class="error" id="su-pass-e"></p>
+        <label class="agree"><input id="su-age" name="age" type="checkbox" required aria-describedby="su-age-e" data-missing="You must be 16 or older to use Allhours."><span>I am 16 or older</span></label>
+        <p class="error" id="su-age-e"></p>
+        <label class="agree"><input id="su-terms" name="terms" type="checkbox" required aria-describedby="su-terms-e" data-missing="Please agree to the terms to continue."><span>I agree to the <a href="/terms" target="_blank">terms of service</a> and have read the <a href="/privacy" target="_blank">privacy policy</a></span></label>
+        <p class="error" id="su-terms-e"></p>
+        <button class="btn primary" type="submit">Create account</button>
+        <p class="status" role="alert"></p>
+      </form>
+      <p class="switch">Have an account? <a href="#login">Log in</a></p>
+      <p class="switch"><a href="#welcome">Back to start</a></p>
+    </section>
+
+    <section class="view" id="login" hidden>
+      <h1>Welcome back</h1>
+      <form method="post" data-endpoint="/api/login" novalidate>
+        <label for="li-email">Email</label>
+        <input id="li-email" name="email" type="email" autocomplete="username" maxlength="254" required aria-describedby="li-email-e">
+        <p class="error" id="li-email-e"></p>
+        <label for="li-pass">Password</label>
+        <div class="pass">
+          <input id="li-pass" name="password" type="password" autocomplete="current-password" maxlength="128" required aria-describedby="li-pass-e">
+          <button type="button" class="reveal" aria-label="Show password">Show</button>
+        </div>
+        <p class="error" id="li-pass-e"></p>
+        <button class="btn primary" type="submit">Log in</button>
+        <p class="status" role="alert"></p>
+      </form>
+      <p class="switch">New here? <a href="#signup">Create a free account</a></p>
+      <p class="switch"><a href="#welcome">Back to start</a></p>
+    </section>
+    <footer class="legal">
+      <p>Allhours uses one essential cookie to keep you logged in. No ads and no tracking.</p>
+      <nav aria-label="Legal"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/cookies">Cookies</a><a href="/terms#contact">Contact</a></nav>
+    </footer>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
